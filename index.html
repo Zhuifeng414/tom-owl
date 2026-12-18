@@ -103,6 +103,7 @@ ul.plain li::marker{color:var(--accent)}
 .galaxy .tilt{position:absolute;left:calc(100% - 19vmax);top:160px;width:31vmax;height:31vmax;margin:-15.5vmax 0 0 -15.5vmax;transform:rotateZ(-20deg) scaleY(.79);opacity:.6}
 .galaxy .disk{display:block;width:100%;height:100%;animation:spin 240s linear infinite}
 @keyframes spin{to{transform:rotate(-360deg)}}
+ul.plain+p{margin-top:1em}
 .pub+.pub{margin-top:38px}
 .pub .fig{display:block;background:var(--plate);border-radius:6px;padding:12px;margin-bottom:14px}
 .pub .fig img{display:block;width:100%;height:auto}
@@ -269,12 +270,13 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);color:v
 
 <section id="themes">
   <h2>Where I Am Heading</h2>
-  <p>Human–AI collaboration is the center of my current work. I want to carry it into three more fields.</p>
+  <p>I want to build self-improving human–agent teams for scientific discovery and education. The hard part is feedback: an agent can generate a proposal in seconds, but validating one can take days or weeks. My approach starts from what people already know. Validated laws and expert guidelines can be distilled into <strong>executable rubrics</strong> that an agent checks at almost no cost.</p>
   <ul class="plain">
-    <li><strong>AI for scientific discovery.</strong> Agents that plan experiments and learn from the few results a lab can validate.</li>
-    <li><strong>Robotics.</strong> Agents that help design and fly machines, from quadrotor drones to rockets.</li>
-    <li><strong>AI for chip design.</strong> Agents that turn a circuit's connection graph into a chip layout.</li>
+    <li><strong>Self-improving agents.</strong> A two-tier rubric-as-reward framework. Law-grounded rubrics reject implausible proposals before any experiment runs, and a learned judge improves from the few results and expert verdicts a lab can provide.</li>
+    <li><strong>Proactive collaborators.</strong> Agents that take initiative under a budget. They propose the next experiment, ask only when the answer is worth the scientist's attention, and defer when the decision belongs to the scientist.</li>
+    <li><strong>AI tutors.</strong> Tutors that use the same rubrics as transparent teaching material. They choose the next practice activity from a learner's history, cite the rubric the learner missed, and step back as the learner solves new problems alone.</li>
   </ul>
+  <p>The three directions share one question: how can a human–agent team use validated knowledge and sparse, costly feedback to choose the work that matters, while the people on the team grow as scientists? I plan to pursue it in experimental science and in engineering fields with well-established rules, such as robotics and chip design.</p>
 </section>
 
 <section id="publications">
