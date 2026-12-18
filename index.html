@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lei (Tom) Wang</title>
+<meta name="description" content="Lei (Tom) Wang, Ph.D. candidate at Temple University. I study co-evolving human–agent systems.">
+<style>
+:root{
+  --bg:#10151c; --text:#c2c8d0; --muted:#8e98a5; --head:#f0ede6; --accent:#e5ad66; --rule:#27303c; --plate:#f7f5f0;
+  --serif:"Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L","TeX Gyre Pagella",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font:17px/1.6 var(--serif)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3,strong{color:var(--head)}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+p{margin:0 0 1em}
+
+.page{max-width:1100px;margin:0 auto;padding:56px 32px 72px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px}
+.side{position:sticky;top:56px;align-self:start}
+.side img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px}
+h1{font-size:29px;margin:22px 0 6px}
+.where{color:var(--muted);font-size:15.5px;line-height:1.5;margin:0 0 8px}
+.links{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:7px 16px;font-size:15.5px}
+.links svg{width:1.05em;height:1.05em;margin-right:8px;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.links .wide{grid-column:1/-1}
+
+section,.pub{scroll-margin-top:40px}
+section+section{margin-top:52px}
+h2{font-size:25px;margin:0 0 16px}
+.side+main h2:first-child{margin-top:-4px}
+ul.plain{margin:0;padding-left:1.15em}
+ul.plain li{margin-bottom:.6em}
+ul.plain li::marker{color:var(--accent)}
+
+.reel{margin:0 0 14px}
+.reel .view{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.reel .track{list-style:none;margin:0;padding:0;display:flex}
+.reel li{flex:0 0 100%;scroll-snap-align:start}
+.reel a{display:block;cursor:pointer}
+.reel img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.reel .grid,.reel .motes{display:none}
+.reel .cap{margin:4px 0 0;color:var(--muted);font-size:14.5px;line-height:1.3;text-align:center;transition:opacity .35s}
+.reel .dots{display:flex;justify-content:center;gap:2px;margin-top:2px}
+.reel button{appearance:none;border:0;background:none;padding:7px 6px;cursor:pointer;line-height:0}
+.reel button::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:var(--rule)}
+.reel button[aria-current="true"]::before{background:var(--accent)}
+.reel button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:4px}
+/* 3D mode, switched on by the script: grid behind, picture in the middle, motes in front */
+.reel.js .view{overflow:visible;perspective:820px}
+.reel.js .sway{position:relative;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite alternate;transition:transform .25s ease-out}
+.reel.js .track{display:block;position:relative;aspect-ratio:4/3;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
+.reel.js li{position:absolute;inset:0;backface-visibility:hidden;transition:opacity .3s}
+.reel.js .track:not(.turning) li[aria-hidden="true"]{opacity:0}
+.reel.js .grid{display:block;position:absolute;inset:-4% -6%;transform:translateZ(-70px);
+  background:linear-gradient(rgba(136,186,222,.20) 1px,transparent 1px) 0 0/100% 12.5%,linear-gradient(90deg,rgba(136,186,222,.20) 1px,transparent 1px) 0 0/10% 100%;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 22%,transparent 68%);mask-image:radial-gradient(ellipse at center,#000 22%,transparent 68%)}
+.reel.js .motes{display:block;position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.motes i{position:absolute;width:3px;height:3px;border-radius:50%;background:#88bade;box-shadow:0 0 6px 1px currentColor;color:rgba(136,186,222,.55);animation:mote 4.9s ease-in-out infinite}
+.motes i:nth-child(1){left:8%;top:14%;transform:translateZ(70px);animation-delay:-0.0s}
+.motes i:nth-child(2){left:88%;top:20%;transform:translateZ(95px);animation-delay:-0.7s;background:var(--accent)}
+.motes i:nth-child(3){left:18%;top:82%;transform:translateZ(55px);animation-delay:-1.4s;background:var(--accent)}
+.motes i:nth-child(4){left:78%;top:76%;transform:translateZ(110px);animation-delay:-2.1s}
+.motes i:nth-child(5){left:48%;top:6%;transform:translateZ(40px);animation-delay:-2.8s}
+.motes i:nth-child(6){left:94%;top:54%;transform:translateZ(65px);animation-delay:-3.5s;background:var(--accent)}
+.motes i:nth-child(7){left:4%;top:50%;transform:translateZ(100px);animation-delay:-4.2s;background:var(--accent)}
+.motes i:nth-child(8){left:62%;top:92%;transform:translateZ(80px);animation-delay:-4.9s}
+.motes i:nth-child(9){left:34%;top:30%;transform:translateZ(125px);animation-delay:-5.6s;background:var(--accent)}
+@keyframes sway{from{transform:rotateX(5deg) rotateY(-15deg)}to{transform:rotateX(-4deg) rotateY(15deg)}}
+@keyframes mote{0%,100%{opacity:.15}50%{opacity:.85}}
+/* My Journey: a plain list without script; a step-by-step player with it */
+.journey{margin:0 0 4px;padding-top:12px;border-top:1px solid var(--rule)}
+.journey h2{font-size:18px;margin:0 0 10px}
+.stops{list-style:none;margin:0;padding:0}
+.stops li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;align-items:center;margin-bottom:9px;font-size:14px;line-height:1.3}
+.stops img,.jstage img{border-radius:50%;background:#fff;display:block}
+.stops img{grid-row:1/4;width:34px;height:34px}
+.stops b{color:var(--accent)}
+.stops strong{font-weight:700}
+.stops span{color:var(--muted)}
+.jstage{cursor:pointer;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:14px;align-items:center;min-height:98px;margin-bottom:12px}
+.jstage img{width:72px;height:72px;box-shadow:0 0 0 1px var(--rule),0 0 18px rgba(136,186,222,.18)}
+.jstage>*{transition:opacity .3s,transform .3s}
+.jstage.swap>*{opacity:0;transform:translateX(10px)}
+.jstage b{display:block;color:var(--accent);font-size:15px;line-height:1.3}
+.jstage strong{display:block;font-size:16.5px;line-height:1.25}
+.jstage span{display:block;color:var(--muted);font-size:14px;line-height:1.3;margin-top:2px}
+.journey.js .stops{display:flex;justify-content:space-between;align-items:center;position:relative;padding:5px 0}
+.journey.js .stops::before{content:"";position:absolute;left:14px;top:50%;height:2px;margin-top:-1px;background:var(--rule);width:calc(100% - 28px)}
+.journey.js .stops li{display:block;margin:0;position:relative;z-index:1}
+.journey.js .stops li>b,.journey.js .stops li>strong,.journey.js .stops li>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.journey.js .stops button{appearance:none;border:0;padding:0;background:none;display:block;border-radius:50%;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.journey.js .stops img{width:28px;height:28px;transition:opacity .4s,filter .4s}
+.journey.js .stops li.now button{transform:scale(1.3);box-shadow:0 0 0 2px var(--accent)}
+.journey.js .stops button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* music button: opens the official video only when the visitor asks */
+.music{position:fixed;right:22px;bottom:22px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:rgba(16,21,28,.86);color:var(--accent);cursor:pointer;display:grid;place-items:center;padding:0;transition:border-color .2s,box-shadow .2s}
+.music[hidden]{display:none}
+.music:hover{border-color:var(--accent)}
+.music:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.music svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.music .on,.music[aria-pressed="true"] .off{display:none}
+.music[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 4px rgba(229,173,102,.16)}
+.music[aria-pressed="true"] .on{display:block}
+.player{position:fixed;right:22px;bottom:78px;z-index:5;width:min(340px,calc(100vw - 44px));aspect-ratio:16/9;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.player iframe{display:block;width:100%;height:100%;border:0}
+/* a small tilted spiral galaxy that turns slowly in the top right corner */
+.galaxy{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.galaxy .tilt{position:absolute;left:calc(100% - 19vmax);top:160px;width:31vmax;height:31vmax;margin:-15.5vmax 0 0 -15.5vmax;transform:rotateZ(-20deg) scaleY(.79);opacity:.6}
+.galaxy .disk{display:block;width:100%;height:100%;animation:spin 240s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.pub+.pub{margin-top:38px}
+.pub .fig{display:block;background:var(--plate);border-radius:6px;padding:12px;margin-bottom:14px}
+.pub .fig img{display:block;width:100%;height:auto}
+.pub h3{font-size:18.5px;margin:0 0 5px}
+.by{margin:0;font-size:16px}
+.venue{margin:0 0 6px;font-size:16px;color:var(--muted)}
+.venue b{color:var(--text);font-weight:700}
+.venue a{margin-left:.55em;white-space:nowrap}
+.pub p:last-child{margin-bottom:0}
+
+.dated{list-style:none;margin:0;padding:0}
+.dated li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;margin-bottom:.45em}
+.dated time{color:var(--muted);font-size:15.5px;line-height:1.75}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);width:max-content;margin-bottom:10px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:14.5px}
+
+@media (max-width:860px){
+  .page{display:block;padding:28px 20px 56px}
+  .side{position:static;display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:18px;align-items:center;margin-bottom:40px}
+  .side h1{font-size:25px;margin:0 0 4px}
+  .where{margin:0}
+  .links{grid-column:1/-1;margin-top:14px;justify-content:start;gap:8px 36px}
+  .links a{display:inline-block;padding:3px 0}
+  .dated li{grid-template-columns:88px minmax(0,1fr)}
+  .reel{grid-column:1/-1;margin:12px 0 0}
+  .journey{grid-column:1/-1;margin-top:14px}
+  .reel.js .view{overflow:hidden;padding:14px 0}
+  .reel.js .sway{width:82%;max-width:330px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.galaxy .disk{animation:none}.jstage>*{transition:none}}
+</style>
+</head>
+<body>
+<div class="galaxy" aria-hidden="true"><div class="tilt"><canvas class="disk"></canvas></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c2 2.2 10 2.2 12 0v-4.500M22 9v6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13.500 4l-3 16"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 4.800a3.500 3.500 0 010 6.400M18 14.500c2 .8 3.200 2.700 3.500 5.500"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.500h8.500L19 7v14.500H6zM14 2.500V7.500h5M9 12h7M9 16h7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9.500 4.200 6 3.800 2.500 4.200v14.500c3.500-.4 7 0 9.500 1.800 2.500-1.800 6-2.200 9.500-1.800V4.200C18 3.800 14.500 4.200 12 6zM12 6v14"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM12 16v4M8 20h8M7 8h7M7 12h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M2.500 5h19v14h-19zM3 6l9 7 9-7"/></symbol>
+</svg>
+<div class="page">
+
+<header class="side">
+  <img src="assets/home/lei-wang.jpg" alt="Lei (Tom) Wang playing an acoustic guitar on outdoor steps" width="760" height="761">
+  <div>
+    <h1>Lei (Tom) Wang</h1>
+    <p class="where">Ph.D. Candidate, Temple University<br>Computer and Information Science<br>Philadelphia, PA</p>
+  </div>
+  <div class="reel" role="group" aria-roledescription="carousel" aria-label="Research themes">
+    <div class="view"><div class="sway"><div class="grid" aria-hidden="true"></div><ul class="track">
+      <li data-label="Human–AI collaboration"><a href="assets/home/theme-human-ai.webp"><img src="assets/home/slide-human-ai.webp" width="960" height="720" alt="A person and a humanoid robot reach toward the same glowing network"></a></li>
+      <li data-label="AI for scientific discovery"><a href="assets/home/theme-science.webp"><img src="assets/home/slide-science.webp" width="960" height="720" alt="A humanoid robot holds up a test tube in a chemistry lab"></a></li>
+      <li data-label="Robotics"><a href="assets/home/theme-robotics.webp"><img src="assets/home/slide-robotics.webp" width="960" height="720" alt="An AI network guides a quadrotor drone and a rocket at liftoff"></a></li>
+      <li data-label="AI for chip design"><a href="assets/home/theme-chip.webp"><img src="assets/home/slide-chip.webp" width="960" height="720" alt="A circuit block is lowered into its slot on a chip"></a></li>
+    </ul><div class="motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    <p class="cap">Human–AI collaboration</p>
+    <div class="dots"><button type="button" aria-label="Show Human–AI collaboration" aria-current="true"></button><button type="button" aria-label="Show AI for scientific discovery"></button><button type="button" aria-label="Show Robotics"></button><button type="button" aria-label="Show AI for chip design"></button></div>
+  </div>
+  <section class="journey" aria-label="My journey">
+    <h2>My Journey</h2>
+    <ol class="stops">
+      <li><img src="assets/home/logo-wut.png" alt="" width="168" height="168"><b>2012–16</b><strong>Wuhan University of Technology</strong><span>B.S.E. in Electrical and Electronics Engineering</span></li>
+      <li><img src="assets/home/logo-hust.png" alt="" width="168" height="168"><b>2016–19</b><strong>Huazhong University of Science and Technology</strong><span>M.S.E. in AI and Automation, with Prof. Min Ouyang</span></li>
+      <li><img src="assets/home/logo-alibaba.png" alt="" width="168" height="168"><b>2018</b><strong>Alibaba</strong><span>Machine Learning Engineer, intern</span></li>
+      <li><img src="assets/home/logo-netease.png" alt="" width="168" height="168"><b>2019–20</b><strong>NetEase Cloud Music</strong><span>Senior Data Mining Engineer</span></li>
+      <li><img src="assets/home/logo-fulu.png" alt="" width="168" height="168"><b>2021–22</b><strong>Fulu</strong><span>Senior Machine Learning Engineer</span></li>
+      <li><img src="assets/home/logo-wepie.png" alt="" width="168" height="168"><b>2022</b><strong>WePie</strong><span>Senior NLP and Computer Vision Engineer</span></li>
+      <li><img src="assets/home/logo-temple.png" alt="" width="168" height="168"><b>2022–27</b><strong>Temple University</strong><span>Ph.D. candidate, with Prof. Eduard Dragut</span></li>
+      <li><img src="assets/home/logo-samsung.png" alt="" width="168" height="168"><b>2026</b><strong>Samsung Research America</strong><span>Research Intern, AI Center</span></li>
+    </ol>
+  </section>
+  <ul class="links">
+    <li><a href="https://scholar.google.com/citations?user=GKNeui8AAAAJ"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cap"/></svg>Google Scholar</a></li>
+    <li><a href="https://github.com/Tom-Owl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/tom-owl/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-people"/></svg>LinkedIn</a></li>
+    <li><a href="https://github.com/Zhuifeng414/tom-owl/blob/master/test/CV_Lei%20(Tom).pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>CV</a></li>
+    <li><a href="#publications"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>Publications</a></li>
+    <li><a href="#teaching"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-board"/></svg>Teaching</a></li>
+    <li class="wide"><a href="mailto:tom.lei.wang@temple.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>tom.lei.wang@temple.edu</a></li>
+  </ul>
+</header>
+
+<main>
+<section id="about">
+  <h2>About Me</h2>
+  <p>I am a Ph.D. candidate at Temple University, advised by <a href="https://cis.temple.edu/~edragut/">Prof. Eduard Dragut</a>, and I expect to graduate in May 2027. In summer 2026, I was a research intern at Samsung Research America's AI Center, where I developed <strong>ThemeHarness</strong>, a framework that finds recurring patterns in an agent's failures and updates its skills, tools, and rubrics online.</p>
+  <p>Before my Ph.D., I spent three years as a machine learning engineer at NetEase Cloud Music, Fulu, and WePie. I received my master's degree from Huazhong University of Science and Technology, advised by <a href="https://scholar.google.com/citations?user=1QNTooQAAAAJ">Prof. Min Ouyang</a>, and my bachelor's degree from Wuhan University of Technology.</p>
+</section>
+
+<section id="research">
+  <h2>Research</h2>
+  <p>I study <strong>co-evolving human–agent systems</strong>: human supervision improves agents, and agents build the infrastructure that contributes to human excellence.</p>
+  <ul class="plain">
+    <li><strong>Self-improving agents</strong> that learn from human corrections and their own failures, as in <a href="#centaurta">CentaurTA</a>.</li>
+    <li><strong>Agentic distillation</strong>, which moves the reasoning of a team of agents into one small model, as in <a href="#aiomm">AiO-MM</a> and <a href="#danceha">DanceHA</a>.</li>
+    <li><strong>Proactive assistants</strong> that know when to act and when to ask.</li>
+    <li><strong>AI tutors and collaborators</strong> for science and education.</li>
+  </ul>
+</section>
+
+<section id="themes">
+  <h2>Where I Am Heading</h2>
+  <p>Human–AI collaboration is the center of my current work. I want to carry it into three more fields.</p>
+  <ul class="plain">
+    <li><strong>AI for scientific discovery.</strong> Agents that plan experiments and learn from the few results a lab can validate.</li>
+    <li><strong>Robotics.</strong> Agents that help design and fly machines, from quadrotor drones to rockets.</li>
+    <li><strong>AI for chip design.</strong> Agents that turn a circuit's connection graph into a chip layout.</li>
+  </ul>
+</section>
+
+<section id="publications">
+  <h2>Selected Publications</h2>
+
+  <article class="pub" id="aiomm">
+    <a class="fig" href="assets/home/aiomm.jpg"><img src="assets/home/aiomm.jpg" alt="AiO-MM pipeline: agent teams, human verification, fine-tuning, and reinforcement learning with skills" width="1300" height="656"></a>
+    <h3>AiO-MM: Agentic Decomposition and Distillation for Multifaceted Multimodal Content Understanding</h3>
+    <p class="by"><strong>Lei Wang</strong>, Michael West, Sanobar Rustamova, Zhijia Chen, Eduard Dragut</p>
+    <p class="venue"><b>AAAI 2027</b>, to appear</p>
+    <p>Expert agents read a meme's image and text together. Their reasoning is then distilled into an 8B multimodal model with SFT and rubric-rewarded GRPO.</p>
+  </article>
+
+  <article class="pub" id="danceha">
+    <a class="fig" href="assets/home/danceha.jpg"><img src="assets/home/danceha.jpg" loading="lazy" alt="DanceHA overview: divide-and-conquer agents, human–AI annotation, and reasoning-chain distillation" width="1300" height="694"></a>
+    <h3>DanceHA: A Multi-Agent Framework for Document-Level Aspect-Based Sentiment Analysis</h3>
+    <p class="by"><strong>Lei Wang</strong>, Min Huang, Eduard Dragut</p>
+    <p class="venue"><b>AAAI 2026</b> <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40216">Paper</a> <a href="https://github.com/Tom-Owl/DanceHA">Code and data</a></p>
+    <p>Specialized agents divide a long review into small tasks and solve them together. A 14B student trained on their reasoning performs on par with few-shot GPT-4o.</p>
+  </article>
+
+  <article class="pub" id="centaurta">
+    <a class="fig" href="assets/home/centaurta.jpg"><img src="assets/home/centaurta.jpg" loading="lazy" alt="CentaurTA loop: actor, critic, human feedback, and prompt optimization" width="1300" height="280"></a>
+    <h3>CentaurTA: A Self-Improving Human-Agents Collaboration Framework for Thematic Analysis</h3>
+    <p class="by"><strong>Lei Wang</strong>, Min Huang, Eduard Dragut</p>
+    <p class="venue"><b>Findings of ACL 2026</b> <a href="https://aclanthology.org/2026.findings-acl.778/">Paper</a> <a href="https://github.com/Tom-Owl/CentaurTA">Code and data</a></p>
+    <p>Expert corrections become lasting improvements. After about 20 rounds of feedback, the critic agrees with experts on more than 90% of the items in each batch.</p>
+  </article>
+
+  <article class="pub" id="rlf">
+    <a class="fig" href="assets/home/rlf.jpg"><img src="assets/home/rlf.jpg" loading="lazy" alt="Framework of the repetitive lengthening study: the Lengthening dataset, word-level explanation, and instruction tuning" width="1300" height="463"></a>
+    <h3>The Overlooked Repetitive Lengthening Form in Sentiment Analysis</h3>
+    <p class="by"><strong>Lei Wang</strong>, Eduard Dragut</p>
+    <p class="venue"><b>Findings of EMNLP 2024</b> <a href="https://aclanthology.org/2024.findings-emnlp.952/">Paper</a> <a href="https://github.com/Tom-Owl/OverlookedRLF">Code and data</a></p>
+    <p>What does "soooo goood!!!" tell a language model? We built the first multi-domain dataset on repetitive lengthening, with 850k samples, and showed that this informal style carries real sentiment signal.</p>
+  </article>
+</section>
+
+<section id="news">
+  <h2>News</h2>
+  <ul class="dated">
+    <li><time datetime="2026-12">Dec 2026</time><span>Attended NeurIPS 2026 in Atlanta.</span></li>
+    <li><time datetime="2026-11">Nov 2026</time><span>AiO-MM was accepted to AAAI 2027.</span></li>
+    <li><time datetime="2026-10">Oct 2026</time><span>My NSF ACCESS project was approved.</span></li>
+    <li><time datetime="2026-08-13">Aug 2026</time><span>Presented ThemeHarness at the Samsung Final Intern Showcase.</span></li>
+    <li><time datetime="2026-07-05">Jul 2026</time><span>Presented CentaurTA and chaired the AI Agents session at ACL in San Diego.</span></li>
+    <li><time datetime="2026-04-06">Apr 2026</time><span>CentaurTA was accepted to Findings of ACL 2026.</span></li>
+    <li><time datetime="2026-04">Apr 2026</time><span>Hosted Yifei Li (UPenn) at the LLM Seminar for a talk on <a href="https://aclanthology.org/2026.tacl-1.62/">ResearchQA</a>.</span></li>
+    <li><time datetime="2025-11-08">Nov 2025</time><span>DanceHA was accepted to the AAAI 2026 main track.</span></li>
+  </ul>
+  <details>
+    <summary>More updates</summary>
+    <ul class="dated">
+      <li><time datetime="2026-08-08">Aug 2026</time><span>Joined AASF at Stanford and the Agentic Summit at UC Berkeley.</span></li>
+      <li><time datetime="2026-05-04">May 2026</time><span>Started a summer internship at Samsung Research America's AI Center.</span></li>
+      <li><time datetime="2026-04-17">Apr 2026</time><span>Joined the AIX Summit in New York.</span></li>
+      <li><time datetime="2026-02-20">Feb 2026</time><span>Served as a reviewer for KDD 2026.</span></li>
+      <li><time datetime="2025-12-10">Dec 2025</time><span>Advanced to Ph.D. candidacy.</span></li>
+      <li><time datetime="2025-12-02">Dec 2025</time><span>Joined NeurIPS 2025 in San Diego.</span></li>
+      <li><time datetime="2025-11-10">Nov 2025</time><span>Joined <a href="https://nlp.cis.upenn.edu/clunch.html">CLunch</a>, hosted by <a href="https://nlp.cis.upenn.edu/">Penn NLP</a>.</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="projects">
+  <h2>Projects and Demos</h2>
+  <ul class="plain">
+    <li><strong>Autism-Alexa.</strong> Autism-Whisper, a speech recognition model customized for people with autism, connected to Amazon Alexa so they can use smart home devices by voice. <a href="https://tuprd-my.sharepoint.com/:v:/g/personal/tuq24452_temple_edu/EefYaFmahJVGhe-YKXkKMQQBwpI7RDmeOUOmB3vt7eDqJw?e=iR6unK">Watch the demo</a></li>
+    <li><strong>GUI-Crawler.</strong> A vision-based GUI agent that navigates complex websites to collect data for research. <a href="https://tuprd-my.sharepoint.com/:v:/g/personal/tuq24452_temple_edu/EVYkR5afmvpBqH0XEACKVzQBwU6ZR0oncUZUEZo9iumFkw?e=Je2kAN">Watch the demo</a></li>
+  </ul>
+</section>
+
+<section id="teaching">
+  <h2>Teaching and Mentoring</h2>
+  <ul class="plain">
+    <li><strong>LLM Seminar @ Temple</strong>, leader, 2025–2026. A weekly seminar with invited speakers from Adobe, Drexel, and UPenn.</li>
+    <li><strong>Capstone Projects in Computer Science (CIS 4398)</strong>, teaching assistant, Fall 2022 to Spring 2024. I met weekly with eight student teams each semester.</li>
+    <li><strong>Research mentoring.</strong> I mentor a master's student on two research projects.</li>
+  </ul>
+</section>
+
+<section id="service">
+  <h2>Service, Talks, and Awards</h2>
+  <ul class="plain">
+    <li><strong>Session chair:</strong> AI Agents, ACL 2026.</li>
+    <li><strong>Reviewer, 2026:</strong> ACL, EMNLP, NAACL, NeurIPS, ICML, AAAI, KDD, WWW.</li>
+    <li><strong>Talk:</strong> University of Pennsylvania, Database Group, October 2024.</li>
+    <li><strong>Computing grant:</strong> Principal Investigator, NSF ACCESS allocation of 1.5 million credits.</li>
+    <li><strong>Competition:</strong> 2nd of 3,151 teams, Alibaba Cloud Dual-High Disease Risk Prediction Challenge, 2018.</li>
+    <li><strong>Community:</strong> President of Christian Student @ Temple since fall 2022.</li>
+  </ul>
+</section>
+
+<footer>Perseverance &amp; Conquer. Last updated December 2026.</footer>
+</main>
+</div>
+<button class="music" type="button" aria-pressed="false" aria-expanded="false" aria-label="Play Space Oddity by David Bowie" title="Play Space Oddity by David Bowie" hidden>
+  <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg>
+  <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<script>
+(function(){              /* the music button opens the official David Bowie video; nothing loads from YouTube until it is pressed */
+  var b=document.querySelector('.music'), panel=null; if(!b) return;
+  var id='iYYRH4apXDo', name='Space Oddity by David Bowie';
+  b.hidden=false;
+  function set(on){ var t=(on?'Stop ':'Play ')+name; b.setAttribute('aria-pressed',on?'true':'false'); b.setAttribute('aria-expanded',on?'true':'false'); b.setAttribute('aria-label',t); b.title=t; }
+  function open(){
+    panel=document.createElement('div'); panel.className='player';
+    var f=document.createElement('iframe'); f.title='David Bowie – Space Oddity (Official Video)';
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1';
+    f.allow='autoplay; encrypted-media; picture-in-picture'; f.referrerPolicy='strict-origin-when-cross-origin'; f.allowFullscreen=true;
+    panel.appendChild(f); document.body.appendChild(panel); set(true);
+  }
+  function close(){ if(panel){ panel.parentNode.removeChild(panel); panel=null; } set(false); }
+  b.addEventListener('click',function(){ panel ? close() : open(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&panel){ close(); b.focus(); } });
+})();
+</script>
+<script>
+(function(){
+  var reel=document.querySelector('.reel'); if(!reel) return;
+  var track=reel.querySelector('.track'), faces=[].slice.call(track.children), cap=reel.querySelector('.cap');
+  var dots=[].slice.call(reel.querySelectorAll('button')), n=faces.length, turn=0, half=0, settle=null;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  reel.classList.add('js'); reel.querySelector('.view').scrollLeft=0;
+  function place(){
+    half=track.offsetWidth/2;
+    faces.forEach(function(li,j){ li.style.transform='rotateY('+(j*90)+'deg) translateZ('+half+'px)'; });
+    track.style.transform='translateZ('+(-half)+'px) rotateY('+(-90*turn)+'deg)';
+  }
+  function show(k){
+    turn=k; var i=((turn%n)+n)%n; track.classList.add('turning'); clearTimeout(settle); settle=setTimeout(function(){ track.classList.remove('turning'); }, still ? 0 : 1200); place();
+    faces.forEach(function(li,j){ var a=li.querySelector('a'); li.setAttribute('aria-hidden', j===i ? 'false' : 'true'); a.tabIndex = j===i ? 0 : -1; li.style.pointerEvents = j===i ? 'auto' : 'none'; });
+    dots.forEach(function(d,j){ d.setAttribute('aria-current', j===i ? 'true' : 'false'); });
+    cap.style.opacity=0; setTimeout(function(){ cap.textContent=faces[i].getAttribute('data-label'); cap.style.opacity=1; }, still ? 0 : 350);
+  }
+  dots.forEach(function(d,j){ d.addEventListener('click',function(){ var i=((turn%n)+n)%n; show(turn+(((j-i)%n)+n)%n); }); });
+  var sway=reel.querySelector('.sway'), view=reel.querySelector('.view');
+  view.addEventListener('click',function(e){ e.preventDefault(); show(turn+1); });          /* a click turns to the next picture */
+  reel.addEventListener('mouseleave',function(){ sway.style.animation=''; sway.style.transform=''; if(still){ sway.style.animation='none'; } });
+  view.addEventListener('mousemove',function(e){
+    if(still) return; var b=view.getBoundingClientRect(), x=(e.clientX-b.left)/b.width-.5, y=(e.clientY-b.top)/b.height-.5;
+    sway.style.animation='none'; sway.style.transform='rotateX('+(-y*22).toFixed(1)+'deg) rotateY('+(x*34).toFixed(1)+'deg)';
+  });
+  window.addEventListener('resize',place);
+  if(still){ track.style.transition='none'; sway.style.animation='none'; }
+  show(0);
+})();
+</script>
+
+<script>
+(function(){                                   /* My Journey: rests on the current stop; a click switches */
+  var box=document.querySelector('.journey'); if(!box) return;
+  var list=box.querySelector('.stops'), items=[].slice.call(list.children), n=items.length, i=0, home=n-1;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stage=document.createElement('div'); stage.className='jstage'; stage.title='Next stop';
+  var logo=new Image(), text=document.createElement('div'); logo.alt=''; logo.width=168; logo.height=168; stage.appendChild(logo); stage.appendChild(text);
+  box.insertBefore(stage,list); box.classList.add('js');
+  items.forEach(function(li,j){
+    if(/Temple/.test(li.querySelector('strong').textContent)) home=j;
+    var btn=document.createElement('button'); btn.type='button';
+    btn.setAttribute('aria-label',li.querySelector('b').textContent+', '+li.querySelector('strong').textContent);
+    btn.appendChild(li.querySelector('img')); li.insertBefore(btn,li.firstChild);
+    btn.addEventListener('click',function(){ show(j,true); });
+  });
+  function fill(j){ var li=items[j]; logo.src=li.querySelector('img').getAttribute('src'); text.innerHTML=''; ['b','strong','span'].forEach(function(t){ text.appendChild(li.querySelector(t).cloneNode(true)); }); }
+  function show(j,animate){
+    i=j; items.forEach(function(li,k){ li.className = k===i ? 'now' : ''; li.querySelector('button').setAttribute('aria-current', k===i ? 'step' : 'false'); });
+    if(still||!animate){ fill(i); return; }
+    stage.classList.add('swap'); setTimeout(function(){ fill(i); stage.classList.remove('swap'); },300);
+  }
+  stage.addEventListener('click',function(){ show((i+1)%n,true); });
+  show(home,false);
+})();
+(function(){                                   /* keep the left column on screen while the right one scrolls */
+  var side=document.querySelector('.side'); if(!side) return;
+  function stick(){ side.style.top = getComputedStyle(side).position==='sticky' ? Math.min(56, window.innerHeight-side.offsetHeight-24)+'px' : ''; }
+  stick(); window.addEventListener('resize',stick); window.addEventListener('load',stick);
+  if(window.ResizeObserver){ new ResizeObserver(stick).observe(side); }
+})();
+</script>
+<script>
+(function(){
+  var g=document.querySelector('.galaxy'); if(!g||!document.createElement('canvas').getContext) return;
+  var disk=g.querySelector('.disk'), seed=20261217;
+  function rnd(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }
+  function gauss(){ return (rnd()+rnd()+rnd()+rnd()-2)*.87; }                      /* roughly unit variance */
+  function dot(c,x,y,r,rgb,a){ c.fillStyle='rgba('+rgb+','+a.toFixed(3)+')'; c.beginPath(); c.arc(x,y,r,0,6.2832); c.fill(); }
+  function drawDisk(){
+    var S=1200, R=S/2, c=disk.getContext('2d'), k=S/1800, i;
+    disk.width=disk.height=S; c.translate(R,R); c.globalCompositeOperation='lighter';
+    var arms=[0,3.1416,1.5708,4.7124];
+    function onArm(){                                    /* logarithmic spiral arms; scatter grows outward */
+      var u=rnd(), a=u<.36?0:u<.72?1:u<.86?2:3, t=Math.pow(rnd(),.8), rad=R*(.07+.84*t);
+      var th=arms[a]+2.9*Math.log(1+rad/(R*.11))+gauss()*(.09+.20*t); rad+=gauss()*R*.022;
+      return [rad*Math.cos(th),rad*Math.sin(th),t];
+    }
+    var core=c.createRadialGradient(0,0,0,0,0,R*.34);
+    core.addColorStop(0,'rgba(255,224,178,.55)'); core.addColorStop(.18,'rgba(238,172,92,.20)'); core.addColorStop(.55,'rgba(160,150,170,.05)'); core.addColorStop(1,'rgba(136,186,222,0)');
+    c.fillStyle=core; c.beginPath(); c.arc(0,0,R*.34,0,6.2832); c.fill();
+    for(i=0;i<520;i++){                                  /* soft haze along the arms */
+      var p=onArm(), rr=R*(.035+.05*rnd()), hz=c.createRadialGradient(p[0],p[1],0,p[0],p[1],rr), col=p[2]<.3?'214,180,150':'136,186,222';
+      hz.addColorStop(0,'rgba('+col+',.030)'); hz.addColorStop(1,'rgba('+col+',0)'); c.fillStyle=hz; c.beginPath(); c.arc(p[0],p[1],rr,0,6.2832); c.fill();
+    }
+    for(i=0;i<6200;i++){ var q=onArm(); dot(c,q[0],q[1],(.45+Math.pow(rnd(),3)*1.5)*k, q[2]<.28?'255,228,196':(rnd()<.8?'190,216,238':'255,255,255'), .22+.6*rnd()); }
+    for(i=0;i<1700;i++){ var br=Math.abs(gauss())*R*.075, ba=rnd()*6.2832; dot(c,br*Math.cos(ba),br*Math.sin(ba),(.45+rnd()*.9)*k,'255,226,186',.20+.5*rnd()); }
+    for(i=0;i<1500;i++){ var dr=R*.9*Math.sqrt(rnd()), da=rnd()*6.2832; dot(c,dr*Math.cos(da),dr*Math.sin(da),(.4+rnd()*.6)*k,'170,200,228',.10+.22*rnd()); }
+  }
+  drawDisk();
+})();
+</script>
+</body>
+</html>
