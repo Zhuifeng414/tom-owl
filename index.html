@@ -104,6 +104,7 @@ ul.plain li::marker{color:var(--accent)}
 .galaxy .disk{display:block;width:100%;height:100%;animation:spin 240s linear infinite}
 @keyframes spin{to{transform:rotate(-360deg)}}
 ul.plain+p{margin-top:1em}
+.market{border-left:2px solid var(--accent);padding-left:12px}
 .pub+.pub{margin-top:38px}
 .pub .fig{display:block;background:var(--plate);border-radius:6px;padding:12px;margin-bottom:14px}
 .pub .fig img{display:block;width:100%;height:auto}
@@ -254,6 +255,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);color:v
 <section id="about">
   <h2>About Me</h2>
   <p>I am a Ph.D. candidate at Temple University, advised by <a href="https://cis.temple.edu/~edragut/">Prof. Eduard Dragut</a>, and I expect to graduate in May 2027. In summer 2026, I was a research intern at Samsung Research America's AI Center, where I developed <strong>ThemeHarness</strong>, a framework that finds recurring patterns in an agent's failures and updates its skills, tools, and rubrics online.</p>
+  <p class="market"><strong>I am on the job market</strong> for postdoctoral and tenure-track assistant professor positions starting in 2027.</p>
   <p>Before my Ph.D., I spent three years as a machine learning engineer at NetEase Cloud Music, Fulu, and WePie. I received my master's degree from Huazhong University of Science and Technology, advised by <a href="https://scholar.google.com/citations?user=1QNTooQAAAAJ">Prof. Min Ouyang</a>, and my bachelor's degree from Wuhan University of Technology.</p>
 </section>
 
@@ -270,13 +272,13 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);color:v
 
 <section id="themes">
   <h2>Where I Am Heading</h2>
-  <p>I want to build self-improving human–agent teams for scientific discovery and education. The hard part is feedback: an agent can generate a proposal in seconds, but validating one can take days or weeks. My approach starts from what people already know. Validated laws and expert guidelines can be distilled into <strong>executable rubrics</strong> that an agent checks at almost no cost.</p>
+  <p>I want to build self-improving human–agent teams for scientific discovery and education. The key idea is to distill validated laws and expert guidelines into <strong>executable rubrics</strong> that an agent can check at almost no cost.</p>
   <ul class="plain">
-    <li><strong>Self-improving agents.</strong> A two-tier rubric-as-reward framework. Law-grounded rubrics reject implausible proposals before any experiment runs, and a learned judge improves from the few results and expert verdicts a lab can provide.</li>
-    <li><strong>Proactive collaborators.</strong> Agents that take initiative under a budget. They propose the next experiment, ask only when the answer is worth the scientist's attention, and defer when the decision belongs to the scientist.</li>
-    <li><strong>AI tutors.</strong> Tutors that use the same rubrics as transparent teaching material. They choose the next practice activity from a learner's history, cite the rubric the learner missed, and step back as the learner solves new problems alone.</li>
+    <li><strong>Self-improving agents</strong> that learn from these rubrics and the few results a lab can validate.</li>
+    <li><strong>Proactive collaborators</strong> that take initiative under a budget: propose the next experiment, ask, or defer.</li>
+    <li><strong>AI tutors</strong> that teach with the same rubrics and step back as the learner improves.</li>
   </ul>
-  <p>The three directions share one question: how can a human–agent team use validated knowledge and sparse, costly feedback to choose the work that matters, while the people on the team grow as scientists? I plan to pursue it in experimental science and in engineering fields with well-established rules, such as robotics and chip design.</p>
+  <p>I plan to pursue this in experimental science and in engineering fields such as robotics and chip design.</p>
 </section>
 
 <section id="publications">
