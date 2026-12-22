@@ -7,7 +7,7 @@
 <meta name="description" content="Lei (Tom) Wang, Ph.D. candidate at Temple University. I study co-evolving human–agent systems.">
 <style>
 :root{
-  --bg:#10151c; --text:#c2c8d0; --muted:#8e98a5; --head:#f0ede6; --accent:#e5ad66; --faith:#b9a5f5; --rule:#27303c; --plate:#f7f5f0;
+  --bg:#10151c; --text:#c2c8d0; --muted:#8e98a5; --head:#f0ede6; --accent:#e5ad66; --travel:#b9a5f5; --rule:#27303c; --plate:#f7f5f0;
   --serif:"Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L","TeX Gyre Pagella",Georgia,serif;
 }
 *{box-sizing:border-box}
@@ -108,7 +108,7 @@ ul.plain li::marker{color:var(--accent)}
 .pin .hit{fill:transparent;pointer-events:all}
 .pin .halo{fill:var(--accent);opacity:.17}
 .pin .core{fill:var(--accent)}
-.pin.c .halo,.pin.c .core,.pin .halo.c,.pin .core.c{fill:var(--faith)}
+.pin.c .halo,.pin.c .core,.pin .halo.c,.pin .core.c{fill:var(--travel)}
 .pin .ring{fill:none;stroke:var(--accent);stroke-width:1.3}
 .pin.on .halo{opacity:.34}
 .pin:focus-visible .core{stroke:#fff;stroke-width:1.4}
@@ -119,10 +119,10 @@ ul.plain li::marker{color:var(--accent)}
 .tip{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:9px}
 .tip li{display:contents}
 .tip b{color:var(--accent);font-weight:400}
-.tip li.c b{color:var(--faith)}
+.tip li.c b{color:var(--travel)}
 .legend{display:flex;justify-content:center;gap:22px;margin:0 0 4px;font-size:13.5px;color:var(--muted)}
 .legend i{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--accent)}
-.legend .c i{background:var(--faith)}
+.legend .c i{background:var(--travel)}
 .tip i{font-style:normal;color:var(--muted)}
 /* a small tilted spiral galaxy that turns slowly in the top right corner */
 .galaxy{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
@@ -420,7 +420,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);color:v
   </svg>
   <ul class="tip" aria-hidden="true"></ul>
   </div>
-  <p class="legend"><span><i></i>Research</span><span class="c"><i></i>Church life</span></p>
+  <p class="legend"><span><i></i>Research</span><span class="c"><i></i>Travel</span></p>
   <ol class="visits">
       <li data-place="phl"><b>2022–</b><span>Ph.D. at Temple University, <i>Philadelphia, PA</i></span></li>
       <li data-place="mia"><b>2024</b><span>EMNLP, <i>Miami, FL</i></span></li>
