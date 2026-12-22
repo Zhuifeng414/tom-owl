@@ -131,14 +131,6 @@ ul.plain li::marker{color:var(--accent)}
 .galaxy .tilt{position:absolute;left:calc(100% - 19vmax);top:160px;width:24.8vmax;height:24.8vmax;margin:-12.4vmax 0 0 -12.4vmax;transform:rotateZ(-20deg) scaleY(.79);opacity:.6}
 .galaxy .disk{display:block;width:100%;height:100%;animation:spin 240s linear infinite}
 @keyframes spin{to{transform:rotate(-360deg)}}
-.galaxy .mark{display:none;position:absolute;bottom:16px;height:auto;opacity:.8}
-.galaxy .bell{left:20px;width:min(4.5vw,64px)}
-.galaxy .owl{right:22px;width:min(5.2vw,74px)}
-.marks{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 16px}
-.marks canvas{display:block;height:auto;opacity:.8}
-.marks .bell{width:41px}
-.marks .owl{width:48px}
-@media (min-width:1240px){.galaxy .mark{display:block}.marks{display:none}}
 .market{border-left:2px solid var(--accent);padding-left:12px}
 .pub+.pub{margin-top:38px}
 .pub .fig{display:block;background:var(--plate);border-radius:6px;padding:12px;margin-bottom:14px}
@@ -155,7 +147,11 @@ ul.plain li::marker{color:var(--accent)}
 .dated time{color:var(--muted);font-size:15.5px;line-height:1.75}
 details{margin-top:12px}
 summary{cursor:pointer;color:var(--accent);width:max-content;margin-bottom:10px}
-footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:14.5px}
+footer{display:flex;align-items:center;gap:18px;margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:14.5px}
+footer span{flex:1;text-align:center}
+footer canvas{display:block;flex:none;height:auto;opacity:.8}
+footer .bell{width:41px}
+footer .owl{width:48px}
 
 @media (max-width:860px){
   .page{display:block;padding:28px 20px 56px}
@@ -174,7 +170,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);color:v
 </style>
 </head>
 <body>
-<div class="galaxy" aria-hidden="true"><div class="tilt"><canvas class="disk"></canvas></div><canvas class="mark bell"></canvas><canvas class="mark owl"></canvas></div>
+<div class="galaxy" aria-hidden="true"><div class="tilt"><canvas class="disk"></canvas></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c2 2.2 10 2.2 12 0v-4.500M22 9v6"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13.500 4l-3 16"/></symbol>
@@ -456,7 +452,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);color:v
   </ol>
 </section>
 
-<footer><div class="marks" aria-hidden="true"><canvas class="bell"></canvas><canvas class="owl"></canvas></div>Perseverance &amp; Conquer. Last updated December 2026.</footer>
+<footer><canvas class="bell" aria-hidden="true"></canvas><span>Perseverance &amp; Conquer. Last updated December 2026.</span><canvas class="owl" aria-hidden="true"></canvas></footer>
 </main>
 </div>
 
