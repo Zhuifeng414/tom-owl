@@ -126,11 +126,8 @@ ul.plain li::marker{color:var(--accent)}
 .legend i{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--accent)}
 .legend .c i{background:var(--travel);opacity:.92}
 .tip i{font-style:normal;color:var(--muted)}
-/* a small tilted spiral galaxy that turns slowly in the top right corner */
+/* fixed layer behind the page for the two corner constellations */
 .galaxy{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.galaxy .tilt{position:absolute;left:calc(100% - 19vmax);top:160px;width:31vmax;height:31vmax;margin:-15.5vmax 0 0 -15.5vmax;transform:rotateZ(-20deg) scaleY(.79);opacity:.6}
-.galaxy .disk{display:block;width:100%;height:100%;animation:spin 240s linear infinite}
-@keyframes spin{to{transform:rotate(-360deg)}}
 .galaxy .mark{display:none;position:absolute;bottom:16px;height:auto;opacity:.8}
 .galaxy .bell{left:20px;width:min(9vw,128px)}
 .galaxy .owl{right:22px;width:min(10.4vw,148px)}
@@ -170,11 +167,11 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);color:v
   .reel.js .view{overflow:hidden;padding:14px 0}
   .reel.js .sway{width:82%;max-width:330px;margin:0 auto}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.galaxy .disk{animation:none}.jstage>*{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.jstage>*{transition:none}}
 </style>
 </head>
 <body>
-<div class="galaxy" aria-hidden="true"><div class="tilt"><canvas class="disk"></canvas></div><canvas class="mark bell"></canvas><canvas class="mark owl"></canvas></div>
+<div class="galaxy" aria-hidden="true"><canvas class="mark bell"></canvas><canvas class="mark owl"></canvas></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c2 2.2 10 2.2 12 0v-4.500M22 9v6"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13.500 4l-3 16"/></symbol>
@@ -396,8 +393,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);color:v
   </ul>
 </section>
 
-<section id="footprints">
-  <h2>Footprints</h2>
+<section id="footprints" aria-label="Footprints">
   <!-- State outlines derived from U.S. Census Bureau cartographic boundary files (via the us-atlas package, ISC license). -->
   <div class="mapbox">
   <svg class="map" viewBox="-8 -6 656 416.8" role="group" aria-label="Map of the United States with the places listed below">
@@ -500,32 +496,11 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);color:v
 <script>
 (function(){
   var g=document.querySelector('.galaxy'); if(!g||!document.createElement('canvas').getContext) return;
-  var disk=g.querySelector('.disk'), seed=20261217;
+  var seed=20261217;
   function rnd(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }
   function gauss(){ return (rnd()+rnd()+rnd()+rnd()-2)*.87; }                      /* roughly unit variance */
   function dot(c,x,y,r,rgb,a){ c.fillStyle='rgba('+rgb+','+a.toFixed(3)+')'; c.beginPath(); c.arc(x,y,r,0,6.2832); c.fill(); }
-  function drawDisk(){
-    var S=1200, R=S/2, c=disk.getContext('2d'), k=S/1800, i;
-    disk.width=disk.height=S; c.translate(R,R); c.globalCompositeOperation='lighter';
-    var arms=[0,3.1416,1.5708,4.7124];
-    function onArm(){                                    /* logarithmic spiral arms; scatter grows outward */
-      var u=rnd(), a=u<.36?0:u<.72?1:u<.86?2:3, t=Math.pow(rnd(),.8), rad=R*(.07+.84*t);
-      var th=arms[a]+2.9*Math.log(1+rad/(R*.11))+gauss()*(.09+.20*t); rad+=gauss()*R*.022;
-      return [rad*Math.cos(th),rad*Math.sin(th),t];
-    }
-    var core=c.createRadialGradient(0,0,0,0,0,R*.34);
-    core.addColorStop(0,'rgba(255,224,178,.55)'); core.addColorStop(.18,'rgba(238,172,92,.20)'); core.addColorStop(.55,'rgba(160,150,170,.05)'); core.addColorStop(1,'rgba(136,186,222,0)');
-    c.fillStyle=core; c.beginPath(); c.arc(0,0,R*.34,0,6.2832); c.fill();
-    for(i=0;i<520;i++){                                  /* soft haze along the arms */
-      var p=onArm(), rr=R*(.035+.05*rnd()), hz=c.createRadialGradient(p[0],p[1],0,p[0],p[1],rr), col=p[2]<.3?'214,180,150':'136,186,222';
-      hz.addColorStop(0,'rgba('+col+',.030)'); hz.addColorStop(1,'rgba('+col+',0)'); c.fillStyle=hz; c.beginPath(); c.arc(p[0],p[1],rr,0,6.2832); c.fill();
-    }
-    for(i=0;i<6200;i++){ var q=onArm(); dot(c,q[0],q[1],(.45+Math.pow(rnd(),3)*1.5)*k, q[2]<.28?'255,228,196':(rnd()<.8?'190,216,238':'255,255,255'), .22+.6*rnd()); }
-    for(i=0;i<1700;i++){ var br=Math.abs(gauss())*R*.075, ba=rnd()*6.2832; dot(c,br*Math.cos(ba),br*Math.sin(ba),(.45+rnd()*.9)*k,'255,226,186',.20+.5*rnd()); }
-    for(i=0;i<1500;i++){ var dr=R*.9*Math.sqrt(rnd()), da=rnd()*6.2832; dot(c,dr*Math.cos(da),dr*Math.sin(da),(.4+rnd()*.6)*k,'170,200,228',.10+.22*rnd()); }
-  }
-  drawDisk();
-  /* two constellations in the galaxy's palette: the Liberty Bell (Philadelphia) and an owl (Temple) */
+  /* two constellations: the Liberty Bell (Philadelphia) and an owl (Temple) */
   var ICE='190,216,238', WARM='255,214,160', LINE='136,186,222';
   function mir(pts){ return pts.map(function(q){ return [100-q[0],q[1]]; }).reverse(); }
   function curve(pts,closed){                       /* Catmull-Rom spline through the points */
