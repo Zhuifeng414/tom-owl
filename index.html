@@ -133,7 +133,11 @@ ul.plain li::marker{color:var(--accent)}
 @keyframes spin{to{transform:rotate(-360deg)}}
 .market{border-left:2px solid var(--accent);padding-left:12px}
 /* AlohaMini2: a picture until it is clicked, then a model to turn by dragging */
-.bot{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:24px;align-items:start}
+.bot{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px 24px;align-items:start}
+.bot>button:last-child{grid-column:2;grid-row:1/4}
+.bot .face{width:300px;height:326px;justify-self:center}
+.bot .face img,.bot .face canvas{width:300px;height:300px}
+.bot .cap{max-width:380px;justify-self:center;text-align:center;font-size:15.5px;line-height:1.5}
 .bot p{margin:0}
 .bot small{display:block;margin-top:4px;font-size:13.5px}
 .bot small a{color:var(--muted)}
@@ -177,6 +181,8 @@ footer .owl{width:48px}
   .dated li{grid-template-columns:88px minmax(0,1fr)}
   .bot{grid-template-columns:minmax(0,1fr) 150px;gap:14px}
   .bot button{width:150px;height:212px}
+  .bot>button:last-child{grid-row:1}
+  .bot .face,.bot .cap{grid-column:1/-1}
   .bot img,.bot canvas{width:150px;height:185px}
   .reel{grid-column:1/-1;margin:12px 0 0}
   .journey{grid-column:1/-1;margin-top:14px}
@@ -386,6 +392,8 @@ footer .owl{width:48px}
     <li><strong>Autism-Alexa.</strong> Autism-Whisper, a speech recognition model customized for people with autism, connected to Amazon Alexa so they can use smart home devices by voice. <a href="https://tuprd-my.sharepoint.com/:v:/g/personal/tuq24452_temple_edu/EefYaFmahJVGhe-YKXkKMQQBwpI7RDmeOUOmB3vt7eDqJw?e=iR6unK">Watch the demo</a></li>
     <li><strong>GUI-Crawler.</strong> A vision-based GUI agent that navigates complex websites to collect data for research. <a href="https://tuprd-my.sharepoint.com/:v:/g/personal/tuq24452_temple_edu/EVYkR5afmvpBqH0XEACKVzQBwU6ZR0oncUZUEZo9iumFkw?e=Je2kAN">Watch the demo</a></li>
     <li><div class="bot"><p><strong>Robotics.</strong> I am working on robotics with a dual-arm mobile robot. <small><a href="https://github.com/liyiteng/AlohaMini">Model source</a></small></p>
+      <button type="button" class="face" aria-label="Load the 3D model of the robot head"><img src="assets/home/robot-head.webp" width="600" height="600" alt="Robot head with a smiling screen face and two round camera eyes on short antennae" loading="lazy"><canvas></canvas><span>Click for 3D</span></button>
+      <p class="cap"><strong>The head I am designing.</strong> Two cameras on antennae see depth like human eyes, a touchscreen is the face, and one servo turns them together.</p>
       <button type="button" aria-label="Load the 3D model of the AlohaMini2 robot"><img src="assets/home/alohamini2.webp" width="380" height="468" alt="Blue 3D model of a wheeled robot with a tall column and two arms" loading="lazy"><canvas></canvas><span>Click for 3D</span></button></div></li>
   </ul>
 </section>
@@ -610,16 +618,16 @@ footer .owl{width:48px}
 })();
 </script>
 <script>
-(function(){                                   /* AlohaMini2: the model (simplified from the Apache-2.0 originals) loads on click; drag or arrow keys turn it */
-  var btn=document.querySelector('.bot button'); if(!btn) return;
+(function(){                                   /* 3D robot (AlohaMini2, simplified from the Apache-2.0 originals, with my own head) and the head alone: load on click; drag or arrow keys turn them */
+  function view(btn,file,name,y0,x0,zoom,plain){ if(!btn) return;
   var cv=btn.querySelector('canvas'), note=btn.querySelector('span'), state=0, gl, yaw=0, tilt=0, draw;
   function say(t){ note.textContent=t; }
   function start(buf){
     var h=new DataView(buf), nv=h.getUint32(0,true), nf=h.getUint32(4,true), ne=h.getUint32(8,true), c=[12,16,20].map(function(o){ return h.getFloat32(o,true); });
     gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true}); if(!gl) throw 0;
     var vs='#version 300 es\nin vec3 p;uniform vec3 c;uniform vec4 a;uniform float asp,bias;out vec3 e;void main(){vec3 q=p-c;q=vec3(a.x*q.x-a.y*q.y,a.y*q.x+a.x*q.y,q.z);'
-      +'vec3 v=vec3(q.x,a.w*q.z+a.z*q.y,a.z*q.z-a.w*q.y);v.z-=3.1;e=v;float f=5.5;gl_Position=vec4(v.x*f/asp,v.y*f,-(v.z*1.5+4.)-bias,-v.z);}';
-    var fs='#version 300 es\nprecision highp float;in vec3 e;uniform float line;out vec4 o;void main(){if(line>.5){o=vec4(.36,.78,1.,1.)*.8;return;}vec3 n=normalize(cross(dFdx(e),dFdy(e)));if(n.z<0.)n=-n;'
+      +'vec3 v=vec3(q.x,a.w*q.z+a.z*q.y,a.z*q.z-a.w*q.y);v.z-=3.1;e=v;float f='+zoom+';gl_Position=vec4(v.x*f/asp,v.y*f,-(v.z*1.5+4.)-bias,-v.z);}';
+    var fs='#version 300 es\nprecision highp float;in vec3 e;uniform float line;out vec4 o;void main(){if(line>1.5){o=vec4(1.,.76,.42,1.);return;}if(line>.5){o=vec4(.36,.78,1.,1.)*.8;return;}vec3 n=normalize(cross(dFdx(e),dFdy(e)));if(n.z<0.)n=-n;'
       +'float d=max(dot(n,normalize(vec3(-.45,.75,.7))),0.);float r=pow(1.-n.z,2.2);o=vec4(vec3(.05,.31,.77)*(.42+.72*d)+vec3(.05,.24,.42)*r,1.);}';
     var pr=gl.createProgram(); [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].forEach(function(x){ var s=gl.createShader(x[0]); gl.shaderSource(s,x[1]); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); gl.attachShader(pr,s); });
     gl.bindAttribLocation(pr,0,'p'); gl.linkProgram(pr); gl.useProgram(pr);
@@ -631,9 +639,10 @@ footer .owl{width:48px}
     draw=function(){
       var k=Math.min(window.devicePixelRatio||1,2), w=Math.round(cv.clientWidth*k), t=Math.round(cv.clientHeight*k); if(!w) return;
       if(cv.width!==w||cv.height!==t){ cv.width=w; cv.height=t; }
-      var y=.54+yaw, x=.45+tilt; gl.viewport(0,0,w,t); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      var y=y0+yaw, x=x0+tilt; gl.viewport(0,0,w,t); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.uniform4f(u.a,Math.cos(y),Math.sin(y),Math.sin(x),Math.cos(x)); gl.uniform1f(u.asp,w/t);
-      gl.uniform1f(u.line,0); gl.uniform1f(u.bias,0); gl.drawElements(gl.TRIANGLES,nf,gl.UNSIGNED_SHORT,0);
+      gl.uniform1f(u.line,0); gl.uniform1f(u.bias,0); var m=plain||nf; gl.drawElements(gl.TRIANGLES,m,gl.UNSIGNED_SHORT,0);
+      if(nf>m){ gl.uniform1f(u.line,2); gl.drawElements(gl.TRIANGLES,nf-m,gl.UNSIGNED_SHORT,m*2); }
       gl.uniform1f(u.line,1); gl.uniform1f(u.bias,.006); gl.drawElements(gl.LINES,ne,gl.UNSIGNED_SHORT,nf*2);
     };
     draw();
@@ -641,8 +650,8 @@ footer .owl{width:48px}
   function turn(dx,dy){ yaw+=dx; tilt=Math.max(-.45,Math.min(.9,tilt+dy)); if(state===2) draw(); }
   btn.addEventListener('click',function(){
     if(state) return; state=1; say('Loading…');
-    fetch('assets/home/alohamini2.bin').then(function(r){ if(!r.ok) throw r.status; return r.arrayBuffer(); }).then(function(b){
-      start(b); state=2; btn.classList.add('live'); btn.setAttribute('aria-label','3D model of the AlohaMini2 robot. Use the arrow keys to turn it.'); say('Drag to turn');
+    fetch('assets/home/'+file).then(function(r){ if(!r.ok) throw r.status; return r.arrayBuffer(); }).then(function(b){
+      start(b); state=2; btn.classList.add('live'); btn.setAttribute('aria-label','3D model of '+name+'. Use the arrow keys to turn it.'); say('Drag to turn');
     }).catch(function(){ state=0; say('Could not load. Click to retry'); });
   });
   var last=null;
@@ -651,6 +660,9 @@ footer .owl{width:48px}
   ['pointerup','pointercancel'].forEach(function(t){ btn.addEventListener(t,function(){ last=null; }); });
   btn.addEventListener('keydown',function(e){ var k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key]; if(k&&state===2){ e.preventDefault(); turn(k[0],k[1]); } });
   window.addEventListener('resize',function(){ if(state===2) draw(); });
+  }
+  view(document.querySelector('.bot>button:last-child'),'alohamini2.bin','the AlohaMini2 robot',.54,.45,'5.5');
+  view(document.querySelector('.bot .face'),'robot-head.bin','the robot head',.42,.2,'4.9',78666);
 })();
 </script>
 </body>
