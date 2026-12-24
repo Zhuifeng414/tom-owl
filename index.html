@@ -133,17 +133,18 @@ ul.plain li::marker{color:var(--accent)}
 @keyframes spin{to{transform:rotate(-360deg)}}
 .market{border-left:2px solid var(--accent);padding-left:12px}
 /* AlohaMini2: a picture until it is clicked, then a model to turn by dragging */
-.bot{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px 24px;align-items:start}
-.bot>button:last-child{grid-column:2;grid-row:1/4}
-.bot .face{width:300px;height:326px;justify-self:center}
-.bot .face img,.bot .face canvas{width:300px;height:300px}
-.bot .cap{max-width:380px;justify-self:center;text-align:center;font-size:15.5px;line-height:1.5}
+.bot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;align-items:end;justify-items:center}
+.bot>p{grid-column:1/-1;justify-self:start}
+.bot .face{max-width:280px}
+.bot .face canvas,.bot .face img{aspect-ratio:1}
+.bot>.cap{max-width:560px;justify-self:center;text-align:center;font-size:15.5px;line-height:1.5}
 .bot p{margin:0}
 .bot small{display:block;margin-top:4px;font-size:13.5px}
 .bot small a{color:var(--muted)}
-.bot button{appearance:none;border:0;padding:0;background:none;display:block;position:relative;width:190px;height:260px;cursor:pointer;border-radius:6px;color:var(--muted);font:14px/1.3 var(--serif)}
+.bot button{appearance:none;border:0;padding:0 0 26px;background:none;display:block;position:relative;width:100%;max-width:260px;cursor:pointer;border-radius:6px;color:var(--muted);font:14px/1.3 var(--serif)}
 .bot button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.bot img,.bot canvas{position:absolute;left:0;top:0;width:190px;height:234px;display:block}
+.bot img,.bot canvas{display:block;width:100%;height:auto;aspect-ratio:13/16}
+.bot img{position:absolute;left:0;top:0}
 .bot canvas{visibility:hidden}
 .bot .live{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .bot .live canvas{visibility:visible;cursor:grab}
@@ -179,11 +180,7 @@ footer .owl{width:48px}
   .links{grid-column:1/-1;margin-top:14px;justify-content:start;gap:8px 36px}
   .links a{display:inline-block;padding:3px 0}
   .dated li{grid-template-columns:88px minmax(0,1fr)}
-  .bot{grid-template-columns:minmax(0,1fr) 150px;gap:14px}
-  .bot button{width:150px;height:212px}
-  .bot>button:last-child{grid-row:1}
-  .bot .face,.bot .cap{grid-column:1/-1}
-  .bot img,.bot canvas{width:150px;height:185px}
+  .bot{gap:14px 8px}
   .reel{grid-column:1/-1;margin:12px 0 0}
   .journey{grid-column:1/-1;margin-top:14px}
   .reel.js .view{overflow:hidden;padding:14px 0}
@@ -392,9 +389,9 @@ footer .owl{width:48px}
     <li><strong>Autism-Alexa.</strong> Autism-Whisper, a speech recognition model customized for people with autism, connected to Amazon Alexa so they can use smart home devices by voice. <a href="https://tuprd-my.sharepoint.com/:v:/g/personal/tuq24452_temple_edu/EefYaFmahJVGhe-YKXkKMQQBwpI7RDmeOUOmB3vt7eDqJw?e=iR6unK">Watch the demo</a></li>
     <li><strong>GUI-Crawler.</strong> A vision-based GUI agent that navigates complex websites to collect data for research. <a href="https://tuprd-my.sharepoint.com/:v:/g/personal/tuq24452_temple_edu/EVYkR5afmvpBqH0XEACKVzQBwU6ZR0oncUZUEZo9iumFkw?e=Je2kAN">Watch the demo</a></li>
     <li><div class="bot"><p><strong>Robotics.</strong> I am working on robotics with a dual-arm mobile robot. <small><a href="https://github.com/liyiteng/AlohaMini">Model source</a></small></p>
-      <button type="button" class="face" aria-label="Load the 3D model of the robot head"><img src="assets/home/robot-head.webp" width="600" height="600" alt="Robot head with a smiling screen face and two round camera eyes on short antennae" loading="lazy"><canvas></canvas><span>Click for 3D</span></button>
-      <p class="cap"><strong>The head I am designing.</strong> Two cameras on antennae see depth like human eyes, a touchscreen is the face, and one servo turns them together.</p>
-      <button type="button" aria-label="Load the 3D model of the AlohaMini2 robot"><img src="assets/home/alohamini2.webp" width="380" height="468" alt="Blue 3D model of a wheeled robot with a tall column and two arms" loading="lazy"><canvas></canvas><span>Click for 3D</span></button></div></li>
+      <button type="button" class="face" aria-label="Load the 3D model of the robot head"><img src="assets/home/robot-head.webp" width="560" height="560" alt="Robot head with a smiling screen face and two round camera eyes on short antennae" loading="lazy"><canvas></canvas><span>Click for 3D</span></button>
+      <button type="button" aria-label="Load the 3D model of the AlohaMini2 robot"><img src="assets/home/alohamini2.webp" width="520" height="640" alt="Blue 3D model of a wheeled robot with a tall column and two arms" loading="lazy"><canvas></canvas><span>Click for 3D</span></button>
+      <p class="cap"><strong>The head I am designing.</strong> Two cameras on antennae see depth like human eyes, a touchscreen is the face, and one servo turns them together.</p></div></li>
   </ul>
 </section>
 
@@ -661,7 +658,7 @@ footer .owl{width:48px}
   btn.addEventListener('keydown',function(e){ var k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key]; if(k&&state===2){ e.preventDefault(); turn(k[0],k[1]); } });
   window.addEventListener('resize',function(){ if(state===2) draw(); });
   }
-  view(document.querySelector('.bot>button:last-child'),'alohamini2.bin','the AlohaMini2 robot',.54,.45,'5.5');
+  view(document.querySelector('.bot>button:not(.face)'),'alohamini2.bin','the AlohaMini2 robot',.54,.45,'5.5');
   view(document.querySelector('.bot .face'),'robot-head.bin','the robot head',.42,.2,'4.9',78666);
 })();
 </script>
