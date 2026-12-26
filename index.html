@@ -151,6 +151,9 @@ ul.plain li::marker{color:var(--accent)}
 .bot .live canvas:active{cursor:grabbing}
 .bot .live img{visibility:hidden}
 .bot span{position:absolute;left:0;right:0;bottom:0;text-align:center}
+.clip{display:block;margin:12px 0 6px;border-radius:6px;overflow:hidden;background:#0d0f14}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.note{display:block;font-size:13.5px;color:var(--muted)}
 .pub+.pub{margin-top:38px}
 .pub .fig{display:block;background:var(--plate);border-radius:6px;padding:12px;margin-bottom:14px}
 .pub .fig img{display:block;width:100%;height:auto}
@@ -388,6 +391,9 @@ footer .owl{width:48px}
   <ul class="plain">
     <li><strong>Autism-Alexa.</strong> Autism-Whisper, a speech recognition model customized for people with autism, connected to Amazon Alexa so they can use smart home devices by voice. <a href="https://tuprd-my.sharepoint.com/:v:/g/personal/tuq24452_temple_edu/EefYaFmahJVGhe-YKXkKMQQBwpI7RDmeOUOmB3vt7eDqJw?e=iR6unK">Watch the demo</a></li>
     <li><strong>GUI-Crawler.</strong> A vision-based GUI agent that navigates complex websites to collect data for research. <a href="https://tuprd-my.sharepoint.com/:v:/g/personal/tuq24452_temple_edu/EVYkR5afmvpBqH0XEACKVzQBwU6ZR0oncUZUEZo9iumFkw?e=Je2kAN">Watch the demo</a></li>
+    <li><strong>Navigation without a vision-language model.</strong> A detector (YOLO) and a depth estimator turn the robot's first-person camera into 64 numbers, and a 167k-parameter network picks the next move. It is trained with PPO and a rubric reward that rewrites itself from failed episodes. On the 60 EB-Nav test tasks it reaches the target in 91.7% of them at 0.16 s per step. A fully fine-tuned Qwen2.5-VL-3B reaches 55.0% at 6.9 s per step. <a href="https://youtu.be/ns1ZijJbv_o">Watch the video (2 min)</a>
+      <a class="clip" href="https://youtu.be/ns1ZijJbv_o" aria-label="Watch the full navigation video"><video autoplay muted loop playsinline preload="metadata" poster="assets/home/ebnav_cover.jpg" width="1280" height="720"><source src="assets/home/ebnav_teaser.mp4" type="video/mp4"></video></a>
+      <small class="note">Replay of recorded test episodes, one seed each. The two models were tested under different train/test splits and timed in different setups; the end of the video gives the details.</small></li>
     <li><div class="bot"><p><strong>Robotics.</strong> I am working on robotics with a dual-arm mobile robot. <small><a href="https://github.com/liyiteng/AlohaMini">Model source</a></small></p>
       <button type="button" class="face" aria-label="Load the 3D model of the robot head"><img src="assets/home/robot-head.webp?v=761cb544" width="560" height="560" alt="Robot head shaped like a cat: a screen for the face and a camera in each ear" loading="lazy"><canvas></canvas><span>Click for 3D</span></button>
       <button type="button" aria-label="Load the 3D model of the AlohaMini2 robot"><img src="assets/home/alohamini2.webp?v=ee562e1c" width="520" height="640" alt="Blue 3D model of a wheeled robot with a tall column, two arms and a cat-eared head with a screen face" loading="lazy"><canvas></canvas><span>Click for 3D</span></button>
