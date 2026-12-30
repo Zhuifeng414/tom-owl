@@ -154,12 +154,16 @@ ul.plain li::marker{color:var(--accent)}
 .clip{display:block;margin:12px 0 6px;border-radius:6px;overflow:hidden;background:#0d0f14}
 .clip video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .note{display:block;font-size:13.5px;color:var(--muted)}
-/* hardware upgrade: four steps, videos play on click */
-.steps{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;counter-reset:s}
-.steps li{margin:0;counter-increment:s;font-size:15.5px;line-height:1.5}
-.steps img,.steps video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#0d0f14;margin-bottom:8px}
-.steps b::before{content:counter(s) ". "}
-@media (max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* hardware upgrade: one small row, videos play on click */
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.steps li{margin:0;font-size:13.5px;line-height:1.35;color:var(--muted);text-align:center}
+.steps li::before{content:none}
+.steps button{appearance:none;border:0;padding:0;margin:0;background:none;display:block;width:100%;position:relative;cursor:pointer;border-radius:5px}
+.steps button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.steps button::after{content:"";position:absolute;left:50%;top:50%;margin:-11px 0 0 -7px;border:11px solid transparent;border-left:17px solid rgba(255,255,255,.88);border-right:0;filter:drop-shadow(0 0 3px rgba(0,0,0,.7))}
+.steps button.on::after{content:none}
+.steps img,.steps video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:5px;background:#0d0f14}
+.steps li>span{display:block;margin-top:5px}
 .pub+.pub{margin-top:38px}
 .pub .fig{display:block;background:var(--plate);border-radius:6px;padding:12px;margin-bottom:14px}
 .pub .fig img{display:block;width:100%;height:auto}
@@ -404,12 +408,12 @@ footer .owl{width:48px}
       <button type="button" class="face" aria-label="Load the 3D model of the robot head"><img src="assets/home/robot-head.webp?v=761cb544" width="560" height="560" alt="Robot head shaped like a cat: a screen for the face and a camera in each ear" loading="lazy"><canvas></canvas><span>Click for 3D</span></button>
       <button type="button" aria-label="Load the 3D model of the AlohaMini2 robot"><img src="assets/home/alohamini2.webp?v=ee562e1c" width="520" height="640" alt="Blue 3D model of a wheeled robot with a tall column, two arms and a cat-eared head with a screen face" loading="lazy"><canvas></canvas><span>Click for 3D</span></button>
       <p class="cap"><strong>The head I am designing.</strong> The two ears hold cameras that together see depth like human eyes, a touchscreen is the face, and one servo turns them left and right.</p></div></li>
-    <li><strong>Hardware upgrade.</strong> Some of the robot's printed parts arrived broken, so I am reprinting them stronger and adding parts of my own.
+    <li><strong>Hardware upgrade.</strong> I reprint broken parts stronger and add my own.
       <ol class="steps">
-        <li><img src="assets/home/upgrade-1-broken.jpg" width="960" height="720" loading="lazy" alt="A white shoulder part broken into three pieces, with thin walls and a mostly empty grid inside"><b>Find the weak point.</b> The shoulder part of one arm came in three pieces. The breaks show thin walls around a mostly empty grid.</li>
-        <li><video controls muted playsinline preload="none" poster="assets/home/upgrade-2-printing.jpg" width="720" height="540" aria-label="Video: a 3D printer lays down the first layers of the new shoulder part"><source src="assets/home/upgrade-2-printing.mp4" type="video/mp4"></video><b>Print it stronger.</b> Same shape, now with five walls. It is printed on its side, because the old part had split along its layers.</li>
-        <li><img src="assets/home/upgrade-3-shoulder.jpg" width="960" height="720" loading="lazy" alt="The new shoulder part on the printer bed, in one piece, changing color from blue to orange to green, with its supports still on"><b>The new shoulder.</b> One piece, 165 g with its supports, printed in just under seven hours.</li>
-        <li><video controls muted playsinline preload="none" poster="assets/home/upgrade-4-base.jpg" width="720" height="540" aria-label="Video: a 3D printer builds the blue base of the new robot head"><source src="assets/home/upgrade-4-base.mp4" type="video/mp4"></video><b>Add a new part.</b> This is the base of the head I designed. It is made to sit on top of the robot and hold the servo that turns the head.</li>
+        <li><img src="assets/home/upgrade-1-broken.jpg" width="960" height="720" loading="lazy" alt="A white shoulder part broken into three pieces, with thin walls and a mostly empty grid inside"><span>Broken shoulder</span></li>
+        <li><button type="button" aria-label="Play or pause: printing the new shoulder part" onclick="var v=this.firstChild;v.paused?v.play():v.pause()"><video muted loop playsinline preload="none" poster="assets/home/upgrade-2-printing.jpg" width="720" height="540" onplay="this.parentNode.className='on'" onpause="this.parentNode.className=''"><source src="assets/home/upgrade-2-printing.mp4" type="video/mp4"></video></button><span>Reprint, thicker walls</span></li>
+        <li><img src="assets/home/upgrade-3-shoulder.jpg" width="960" height="720" loading="lazy" alt="The new shoulder part in one piece on the printer bed, with its supports still on"><span>New shoulder</span></li>
+        <li><button type="button" aria-label="Play or pause: printing the base of the new head" onclick="var v=this.firstChild;v.paused?v.play():v.pause()"><video muted loop playsinline preload="none" poster="assets/home/upgrade-4-base.jpg" width="720" height="540" onplay="this.parentNode.className='on'" onpause="this.parentNode.className=''"><source src="assets/home/upgrade-4-base.mp4" type="video/mp4"></video></button><span>Base for my new head</span></li>
       </ol></li>
   </ul>
 </section>
