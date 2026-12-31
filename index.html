@@ -138,6 +138,7 @@ ul.plain li::marker{color:var(--accent)}
 .bot .face{max-width:180px}
 .bot>.cap{font-size:15.5px;line-height:1.5}
 .bot>.cap+.cap{margin-top:-8px}
+.bot>.gath{grid-column:1/3;align-self:center;padding-bottom:26px}
 .bot p{margin:0}
 .bot small{display:block;margin-top:4px;font-size:13.5px}
 .bot small a{color:var(--muted)}
@@ -157,7 +158,7 @@ ul.plain li::marker{color:var(--accent)}
 .clip{display:block;margin:12px 0 6px;border-radius:6px;overflow:hidden;background:#0d0f14}
 .clip video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .note{display:block;font-size:13.5px;color:var(--muted)}
-@media (max-width:520px){.bot{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.bot .vid{grid-column:1/-1}}
+@media (max-width:520px){.bot{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.bot .vid,.bot>.gath{grid-column:1/-1}.bot>.gath{padding-bottom:0}}
 /* hardware upgrade: one small row, videos play on click */
 .steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .steps li{margin:0;font-size:13.5px;line-height:1.35;color:var(--muted);text-align:center}
@@ -412,8 +413,10 @@ footer .owl{width:48px}
       <button type="button" class="face" aria-label="Load the 3D model of the robot head"><img src="assets/home/robot-head.webp?v=761cb544" width="560" height="560" alt="Robot head shaped like a cat: a screen for the face and a camera in each ear" loading="lazy"><canvas></canvas><span>Click for 3D</span></button>
       <button type="button" aria-label="Load the 3D model of the AlohaMini2 robot"><img src="assets/home/alohamini2.webp?v=ee562e1c" width="520" height="640" alt="Blue 3D model of a wheeled robot with a tall column, two arms and a cat-eared head with a screen face" loading="lazy"><canvas></canvas><span>Click for 3D</span></button>
       <a class="vid" href="https://youtu.be/Kw5ZetzrMt8" aria-label="Watch the video of the two robot arms on YouTube"><video autoplay muted loop playsinline preload="metadata" poster="assets/home/robot-blocks.jpg?v=3" width="960" height="540"><source src="assets/home/robot-blocks-loop.mp4" type="video/mp4"></video><span>Watch the full video</span></a>
+      <p class="cap gath"><strong>Gathering scattered blocks.</strong> The robot finds the table and four blocks with its cameras. Its two arms then turn every e to the top and line the blocks up. Claude writes the code and checks the pictures at each step.</p>
+      <a class="vid" href="assets/home/robot-gather.mp4" aria-label="Watch the video of the two robot arms gathering four blocks"><video autoplay muted loop playsinline preload="metadata" poster="assets/home/robot-gather.jpg" width="960" height="540"><source src="assets/home/robot-gather-loop.mp4" type="video/mp4"></video><span>Watch the full video</span></a>
       <p class="cap"><strong>The head I am designing.</strong> The two ears hold cameras that together see depth like human eyes, a touchscreen is the face, and one servo turns them left and right.</p>
-      <p class="cap"><strong>Learning from failure.</strong> In the video, two arms put four blocks back in order. Claude writes and runs the code, and I give hints. It shows each failure, why it happened, and what changed.</p>
+      <p class="cap"><strong>Learning from failure.</strong> In the first video, two arms put four blocks back in order. Claude writes and runs the code, and I give hints. It shows each failure, why it happened, and what changed.</p>
       <p class="cap"><strong>A simulated twin.</strong> The same two arms, table and blocks as a simulation in the browser, for trying ideas before the real robot. <a href="robot-world/">Open the simulation</a></p></div></li>
     <li><strong>Hardware upgrade.</strong> I reprint broken parts stronger and add my own.
       <ol class="steps">
