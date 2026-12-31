@@ -153,8 +153,8 @@ ul.plain li::marker{color:var(--accent)}
 .bot span{position:absolute;left:0;right:0;bottom:0;text-align:center}
 .clip{display:block;margin:12px 0 6px;border-radius:6px;overflow:hidden;background:#0d0f14}
 .clip video{display:block;width:100%;height:auto;aspect-ratio:16/9}
-.clip .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:rgba(13,15,20,.78)}
-.clip .play::after{content:"";position:absolute;left:26px;top:13px;border:11px solid transparent;border-left:19px solid #fff;border-right:0}
+.clip .play{position:absolute;left:50%;top:50%;width:44px;height:31px;margin:-15.5px 0 0 -22px;border-radius:8px;background:rgba(13,15,20,.78)}
+.clip .play::after{content:"";position:absolute;left:17px;top:8.5px;border:7px solid transparent;border-left:12px solid #fff;border-right:0}
 .note{display:block;font-size:13.5px;color:var(--muted)}
 /* hardware upgrade: one small row, videos play on click */
 .steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -418,7 +418,7 @@ footer .owl{width:48px}
         <li><button type="button" aria-label="Play or pause: printing the base of the new head" onclick="var v=this.firstChild;v.paused?v.play():v.pause()"><video muted loop playsinline preload="none" poster="assets/home/upgrade-4-base.jpg" width="720" height="540" onplay="this.parentNode.className='on'" onpause="this.parentNode.className=''"><source src="assets/home/upgrade-4-base.mp4" type="video/mp4"></video></button><span>Base for my new head</span></li>
       </ol></li>
     <li><strong>Learning from failure.</strong> Two robot arms put four blocks back in order. Claude writes and runs the code, and I give hints. The video shows each failure, why it happened, and what changed.
-      <a class="clip" href="https://youtu.be/Kw5ZetzrMt8" aria-label="Watch the video of the two robot arms on YouTube" style="position:relative"><img src="assets/home/robot-blocks.jpg?v=2" width="1280" height="720" loading="lazy" style="display:block;width:100%;height:auto" alt="Two robot arms over a white table with four wooden letter blocks"><span class="play"></span></a></li>
+      <a class="clip" href="https://youtu.be/Kw5ZetzrMt8" aria-label="Watch the video of the two robot arms on YouTube" style="position:relative;width:50%;min-width:220px"><img src="assets/home/robot-blocks.jpg?v=2" width="1280" height="720" loading="lazy" style="display:block;width:100%;height:auto" alt="Two robot arms over a white table with four wooden letter blocks"><span class="play"></span></a></li>
   </ul>
 </section>
 
