@@ -133,10 +133,11 @@ ul.plain li::marker{color:var(--accent)}
 @keyframes spin{to{transform:rotate(-360deg)}}
 .market{border-left:2px solid var(--accent);padding-left:12px}
 /* AlohaMini2: a picture until it is clicked, then a model to turn by dragging */
-.bot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr) minmax(0,8fr);gap:18px 20px;align-items:end;justify-items:center}
+.bot{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,11fr);gap:18px 14px;align-items:end;justify-items:center}
 .bot>p{grid-column:1/-1;justify-self:start}
 .bot .face{max-width:180px}
-.bot>.cap{max-width:560px;justify-self:center;text-align:center;font-size:15.5px;line-height:1.5}
+.bot>.cap{font-size:15.5px;line-height:1.5}
+.bot>.cap+.cap{margin-top:-8px}
 .bot p{margin:0}
 .bot small{display:block;margin-top:4px;font-size:13.5px}
 .bot small a{color:var(--muted)}
@@ -151,13 +152,12 @@ ul.plain li::marker{color:var(--accent)}
 .bot .live canvas:active{cursor:grabbing}
 .bot .live img{visibility:hidden}
 .bot .vid{display:block;position:relative;width:100%;padding-bottom:26px;color:var(--muted);font:14px/1.3 var(--serif);text-decoration:none}
-.bot .vid img{position:static;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
-.bot .vid::after{content:"";position:absolute;left:50%;top:calc(50% - 13px);margin:-11px 0 0 -7px;border:11px solid transparent;border-left:17px solid rgba(255,255,255,.92);border-right:0;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
+.bot .vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#0d0f14}
 .bot span{position:absolute;left:0;right:0;bottom:0;text-align:center}
 .clip{display:block;margin:12px 0 6px;border-radius:6px;overflow:hidden;background:#0d0f14}
 .clip video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .note{display:block;font-size:13.5px;color:var(--muted)}
-@media (max-width:520px){.bot{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.bot .vid{grid-column:1/-1;width:230px}}
+@media (max-width:520px){.bot{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.bot .vid{grid-column:1/-1}}
 /* hardware upgrade: one small row, videos play on click */
 .steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .steps li{margin:0;font-size:13.5px;line-height:1.35;color:var(--muted);text-align:center}
@@ -198,7 +198,6 @@ footer .owl{width:48px}
   .links a{display:inline-block;padding:3px 0}
   .dated li{grid-template-columns:88px minmax(0,1fr)}
   .bot{gap:14px 8px}
-  .bot .vid{max-width:260px}
   .reel{grid-column:1/-1;margin:12px 0 0}
   .journey{grid-column:1/-1;margin-top:14px}
   .reel.js .view{overflow:hidden;padding:14px 0}
@@ -412,7 +411,7 @@ footer .owl{width:48px}
     <li><div class="bot"><p><strong>Robotics.</strong> I am working on robotics with a dual-arm mobile robot. <small><a href="https://github.com/liyiteng/AlohaMini">Model source</a></small></p>
       <button type="button" class="face" aria-label="Load the 3D model of the robot head"><img src="assets/home/robot-head.webp?v=761cb544" width="560" height="560" alt="Robot head shaped like a cat: a screen for the face and a camera in each ear" loading="lazy"><canvas></canvas><span>Click for 3D</span></button>
       <button type="button" aria-label="Load the 3D model of the AlohaMini2 robot"><img src="assets/home/alohamini2.webp?v=ee562e1c" width="520" height="640" alt="Blue 3D model of a wheeled robot with a tall column, two arms and a cat-eared head with a screen face" loading="lazy"><canvas></canvas><span>Click for 3D</span></button>
-      <a class="vid" href="https://youtu.be/Kw5ZetzrMt8" aria-label="Watch the video of the two robot arms on YouTube"><img src="assets/home/robot-blocks.jpg?v=2" width="1280" height="720" loading="lazy" alt="Two robot arms over a white table with four wooden letter blocks"><span>Watch the video</span></a>
+      <a class="vid" href="https://youtu.be/Kw5ZetzrMt8" aria-label="Watch the video of the two robot arms on YouTube"><video autoplay muted loop playsinline preload="metadata" poster="assets/home/robot-blocks.jpg?v=3" width="960" height="540"><source src="assets/home/robot-blocks-loop.mp4" type="video/mp4"></video><span>Watch the full video</span></a>
       <p class="cap"><strong>The head I am designing.</strong> The two ears hold cameras that together see depth like human eyes, a touchscreen is the face, and one servo turns them left and right.</p>
       <p class="cap"><strong>Learning from failure.</strong> In the video, two arms put four blocks back in order. Claude writes and runs the code, and I give hints. It shows each failure, why it happened, and what changed.</p></div></li>
     <li><strong>Hardware upgrade.</strong> I reprint broken parts stronger and add my own.
